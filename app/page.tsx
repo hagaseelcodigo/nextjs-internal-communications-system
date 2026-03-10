@@ -1,7 +1,14 @@
+import Header from "@/components/Header";
+
 export default function Home() {
   return (
     <div>
-      <h1 className="text-3xl font-bold underline">Hello world!</h1>
+      <Header label="Timeline" />
+
+      <p className="text-gray-400">
+        This is the timeline page. Here you will see all the posts from your
+        colleagues.
+      </p>
     </div>
   );
 }
