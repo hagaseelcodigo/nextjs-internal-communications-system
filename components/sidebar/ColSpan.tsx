@@ -1,3 +1,5 @@
+"use client";
+
 import { BsBellFill, BsHouseFill } from "react-icons/bs";
 import { FaUser } from "react-icons/fa";
 import Item from "./Item";
@@ -7,8 +9,8 @@ import Logout from "./Logout";
 export default function ColSpan() {
   const items = [
     { label: "Home", href: "/", icon: BsHouseFill },
-    { label: "Notifications", href: "/notifications", icon: BsBellFill },
-    { label: "Profile", href: "/user", icon: FaUser },
+    { label: "Notifications", href: "/notifications", icon: BsBellFill, auth: true },
+    { label: "Profile", href: "/user", icon: FaUser, auth: true },
   ];
 
   return (
@@ -20,7 +22,8 @@ export default function ColSpan() {
           key={item.href} 
           label={item.label} 
           href={item.href} 
-          icon={item.icon} 
+          icon={item.icon}
+          auth={item.auth}
         />
       ))}
 

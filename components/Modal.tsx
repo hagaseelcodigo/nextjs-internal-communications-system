@@ -6,13 +6,14 @@ interface ModalProps {
 	isOpen: boolean;
 	title: string;
 	content?: React.ReactElement;
+	footer?: React.ReactElement;
 	onClose: () => void;
 	onSubmit: () => void;
 	actionLabel: string;
 	disable?: boolean;
 }
 
-export default function Modal({ isOpen, title, content, onClose, onSubmit, actionLabel, disable }: ModalProps) {
+export default function Modal({ isOpen, title, content, footer, onClose, onSubmit, actionLabel, disable }: ModalProps) {
 	 const handleClose = () => {
 		if (disable) return;
 
@@ -46,6 +47,12 @@ export default function Modal({ isOpen, title, content, onClose, onSubmit, actio
 						{actionLabel}
 					</button>
 				</div>
+
+				{ footer && (
+					<div className="mt-4">
+						{footer}
+					</div>
+				)}
       </div>
     </div>
   );
