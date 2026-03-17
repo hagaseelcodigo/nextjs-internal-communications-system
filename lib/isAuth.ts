@@ -11,6 +11,12 @@ export async function isAuth() {
 
 	const currentUser = await prisma.user.findUnique({
 		where: { email: session.user.email },
+		select: {
+			id: true,
+			name: true,
+			jobTitle: true,
+			bio: true,
+		},
 	});
 
 	return currentUser ?? null;

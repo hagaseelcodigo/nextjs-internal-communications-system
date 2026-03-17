@@ -5,12 +5,15 @@ import { FaUser } from "react-icons/fa";
 import Item from "./Item";
 import Logo from "./Logo";
 import Logout from "./Logout";
+import useCurrentUser from "@/hooks/useCurrentUser";
 
 export default function ColSpan() {
+  const { data } = useCurrentUser();
+  
   const items = [
     { label: "Home", href: "/", icon: BsHouseFill },
     { label: "Notifications", href: "/notifications", icon: BsBellFill, auth: true },
-    { label: "Profile", href: "/user", icon: FaUser, auth: true },
+    { label: "Profile", href: `/user/${data?.id}`, icon: FaUser, auth: true },
   ];
 
   return (
@@ -21,13 +24,13 @@ export default function ColSpan() {
         <Item 
           key={item.href} 
           label={item.label} 
-          href={item.href} 
+          href={item.href}
           icon={item.icon}
           auth={item.auth}
         />
       ))}
 
-      <Logout />
+      {data && <Logout />}
     </div>
   );
 }

@@ -23,7 +23,7 @@ export default function Modal({ isOpen, title, content, footer, onClose, onSubmi
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/60 flex items-center justify-center">
+    <div className="fixed z-50 inset-0 bg-black/60 flex items-center justify-center">
       <div className="
 				bg-gray-900
 				p-8

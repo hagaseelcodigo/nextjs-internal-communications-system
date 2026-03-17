@@ -3,6 +3,7 @@ import "./globals.css";
 import ColSpan from "@/components/sidebar/ColSpan";
 import Register from "@/components/modals/Register";
 import Providers from "./providers";
+import EditUser from "@/components/modals/EditUser";
 
 export default function RootLayout({
   children,
@@ -13,6 +14,7 @@ export default function RootLayout({
     <html lang="en">
       <body className="bg-black text-white">
         <Providers>
+          <EditUser />
           <Login />
           <Register />
 
