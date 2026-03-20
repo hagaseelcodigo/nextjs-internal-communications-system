@@ -1,4 +1,6 @@
 import Header from "@/components/Header";
+import Form from "@/components/posts/Form";
+import List from "@/components/posts/List";
 
 export default function Home() {
   return (
@@ -9,6 +11,10 @@ export default function Home() {
         This is the timeline page. Here you will see all the posts from your
         colleagues.
       </p>
+
+      <Form placeholder="What's on your mind?" />
+
+      <List />
     </div>
   );
 }

@@ -11,7 +11,7 @@ export default function Bio({ bio, userId }: { bio: string, userId: string }) {
 	const editUser = useEditUser();
 
 	return (
-		<div className="flex items-start justify-between px-4">
+		<div className="flex items-start justify-between">
 			<p className="text-xs text-gray-400">
 				{bio || "No bio provided"}
 			</p>

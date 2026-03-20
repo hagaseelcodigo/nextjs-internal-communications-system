@@ -1,4 +1,5 @@
 import Header from "@/components/Header";
+import List from "@/components/posts/List";
 import Bio from "@/components/user/Bio";
 import JobTitle from "@/components/user/JobTitle";
 import { prisma } from "@/lib/prisma";
@@ -27,6 +28,8 @@ export default async function User({
 			<JobTitle jobTitle={user?.jobTitle || ""} />
 
 			<Bio bio={user?.bio || ""} userId={userId} />
+
+			<List userId={userId} />
 		</div>
 	);
 }

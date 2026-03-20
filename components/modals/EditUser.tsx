@@ -41,9 +41,9 @@ export default function EditUser() {
 			
 			editUser.onClose();
 			router.refresh();
-		} catch (error) {
+		} catch (error: any) {
 			console.log(error);
-			toast.error("Something went wrong during profile update.");
+			toast.error(`Something went wrong during profile update: ${error.response?.data?.message}`);
 		} finally {
 			setIsLoading(false);
 		}
