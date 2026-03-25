@@ -7,7 +7,7 @@ export default function Home() {
     <div>
       <Header label="Timeline" />
 
-      <p className="text-gray-400">
+      <p className="text-gray-400 mb-4">
         This is the timeline page. Here you will see all the posts from your
         colleagues.
       </p>

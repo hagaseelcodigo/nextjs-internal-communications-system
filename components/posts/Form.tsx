@@ -43,7 +43,7 @@ export default function Form({ placeholder, postId, isComment }: FormProps) {
 	if (!data) return null;
 
 	return (
-		<div className="my-4 max-w-2xl">
+		<div className="mb-4 max-w-2xl">
 			<textarea
 				disabled={isLoading}
 				onChange={(e) => setContent(e.target.value)}

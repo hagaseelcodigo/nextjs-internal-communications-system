@@ -1,6 +1,5 @@
 "use client";
 
-import useLogin from "@/hooks/useLogin";
 import usePost from "@/hooks/usePost";
 import { useRouter } from "next/navigation";
 import { BiSolidComment } from "react-icons/bi";
@@ -12,7 +11,6 @@ interface ItemProps {
 
 export default function Item({ postId }: ItemProps) {
 	const router = useRouter();
-	const login = useLogin();
 	const { data } = usePost(postId);
 
 	if (!data) return null;
@@ -24,12 +22,6 @@ export default function Item({ postId }: ItemProps) {
 	const handleUserClick = (e: React.MouseEvent) => {
 		e.stopPropagation();
 		router.push(`/user/${data.user.id}`);
-	}
-
-	const handleCommentClick = (e: React.MouseEvent) => {
-		e.stopPropagation();
-		
-		login.onOpen();
 	}
 
 	return (
@@ -53,7 +45,7 @@ export default function Item({ postId }: ItemProps) {
 			</p>
 
 			<div className="flex gap-4 items-center justify-end">
-				<span className="flex items-center gap-1 text-gray-700 hover:text-orange-500" onClick={handleCommentClick}>
+				<span className="flex items-center gap-1 text-orange-500">
 					<BiSolidComment /> {data.comments?.length || 0}
 				</span>
 			</div>
