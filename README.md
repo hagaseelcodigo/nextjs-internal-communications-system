@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<p align="center"><img src="/art/v1.gif" alt="Internal Communications System - Next.js + Prisma + MongoDB"></p>
+
+# Architectural Case Study
+
+This repository is not a tutorial or a boilerplate.
+
+It is an **architectural case study** built under real-world constraints, focused on delivering a functional social-style application with **posts, comments, notifications, and user**.
+
+The goal is not perfection, but to provide **practical, comparable examples** for developers coming from a **PHP/Laravel background**, helping them understand how similar problems are approached in the Next.js ecosystem.
+
+The focus is on **clarity of decisions, familiarity in patterns, and pragmatic trade-offs**, not on performance or production optimization.
+
+## What this project demonstrates
+
+This project focuses on designing and shipping a **MVP** using:
+
+- **Next.js (App Router)**
+- **Prisma**
+- **MongoDB**
+- **NextAuth**
+- **Zustand**
+
+It covers:
+
+- Authentication and user session management.
+- Core social features:
+  - Posts creation and listing.
+  - Comments system.
+  - Notifications flow.
+- Separation of concerns:
+  - **View (UI components)**
+  - **Hooks (state & logic)**
+  - **API routes (server logic)**
+- Incremental feature delivery based on product needs.
+- Lightweight state management using **Zustand**.
+- Modal-driven UI patterns (login, register, edit profile).
 
 ## Getting Started
 
-First, run the development server:
+Clone the repository:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/hagaseelcodigo/nextjs-internal-communications-system.git
+cd nextjs-internal-communications-system
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Create a .env file:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```env
+DATABASE_URL="mongodb+srv:..."
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+NEXTAUTH_JWT_SECRET=
+NEXTAUTH_SECRET=
+```
 
-## Learn More
+Install dependencies and run the project:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm install
+npx prisma db push
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Open [http://localhost:3000](http://localhost:3000) to see the application in action.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📣 ¿Quieres que te explique este proyecto en profundidad?
 
-## Deploy on Vercel
+Para quienes estén interesados en entender por qué se tomaron estas decisiones, qué alternativas se descartaron y en qué punto este diseño deja de escalar, cuento con sesiones 1:1 centradas en criterio técnico y arquitectura aplicada a sistemas reales.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 🕒 Detalles de la sesión
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Duración**: 60 minutos.
+- **Modalidad**: videollamada 1:1.
+- **Precio**: **$49 USD**.
+- **Enfoque**:
+  - Decisiones arquitectónicas.
+  - Trade offs reales.
+  - Diseño bajo restricciones.
+  - Revisión de proyectos propios o este caso de estudio.
+  - Discusión sobre este proyecto y sus límites.
+
+_Si estás creando un portafolio, preparando un salto a **Senior / Technical Lead**, o necesitas una segunda opinión técnica, esta sesión puede ahorrarte meses de ensayo y error._
