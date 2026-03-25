@@ -11,12 +11,11 @@ export default function List({ userId }: ListProps) {
 	const { data = [] } = usePosts(userId);
 
 	return (
-		<div className="mt-8">
+		<div>
 			{data.map((post: Record<string, any>) => (
 				<Item 
 					key={post.id} 
-					data={post}
-					userId={userId}
+					postId={post.id}
 				/>
 			))}
 		</div>

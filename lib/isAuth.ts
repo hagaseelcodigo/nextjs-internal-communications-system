@@ -16,6 +16,7 @@ export async function isAuth() {
 			name: true,
 			jobTitle: true,
 			bio: true,
+			hasNotifications: true,
 		},
 	});
 

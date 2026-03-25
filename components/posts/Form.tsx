@@ -1,6 +1,7 @@
 "use client";
 
 import useCurrentUser from "@/hooks/useCurrentUser";
+import usePost from "@/hooks/usePost";
 import usePosts from "@/hooks/usePosts";
 import axios from "axios";
 import { useState } from "react";
@@ -14,7 +15,8 @@ interface FormProps {
 
 export default function Form({ placeholder, postId, isComment }: FormProps) {
 	const { data } = useCurrentUser();
-	const { mutate: mutatePost } = usePosts();
+	const { mutate: mutatePost } = usePost(postId || "");
+	const { mutate: mutatePosts } = usePosts();
 	const [content, setContent] = useState("");
 	const [isLoading, setIsLoading] = useState(false);
 
@@ -22,15 +24,15 @@ export default function Form({ placeholder, postId, isComment }: FormProps) {
 		try {
 			setIsLoading(true);
 
-			await axios.post("/api/posts", {
-				content,
-				postId,
-			});
+			const url = isComment ? `/api/comments?postId=${postId}` : "/api/posts";
+
+			await axios.post(url, { content });
 
 			toast.success(isComment ? "Comment created" : "Post created");
 			setContent("");
 
 			mutatePost();
+			mutatePosts();
 		} catch (error: any) {
 			toast.error(`Something went wrong: ${error.response?.data?.message}`);
 		} finally {
@@ -41,7 +43,7 @@ export default function Form({ placeholder, postId, isComment }: FormProps) {
 	if (!data) return null;
 
 	return (
-		<div className="mt-4">
+		<div className="my-4 max-w-2xl">
 			<textarea
 				disabled={isLoading}
 				onChange={(e) => setContent(e.target.value)}

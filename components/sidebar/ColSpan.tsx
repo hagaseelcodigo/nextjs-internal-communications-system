@@ -12,7 +12,7 @@ export default function ColSpan() {
   
   const items = [
     { label: "Home", href: "/", icon: BsHouseFill },
-    { label: "Notifications", href: "/notifications", icon: BsBellFill, auth: true },
+    { label: "Notifications", href: "/notifications", icon: BsBellFill, auth: true, alert: data?.hasNotifications },
     { label: "Profile", href: `/user/${data?.id}`, icon: FaUser, auth: true },
   ];
 
@@ -27,6 +27,7 @@ export default function ColSpan() {
           href={item.href}
           icon={item.icon}
           auth={item.auth}
+          alert={item.alert}
         />
       ))}
 

@@ -10,6 +10,7 @@ interface ItemProps {
   href: string; 
   icon: IconType;
   auth?: boolean;
+  alert?: boolean;
 }
 
 export default function Item({ 
@@ -17,6 +18,7 @@ export default function Item({
   icon: Icon, 
   href,
   auth,
+  alert,
 }: ItemProps) {
   const { data } = useCurrentUser();
   const login = useLogin();
@@ -34,6 +36,7 @@ export default function Item({
       <span className="truncate">
         {label}
       </span>
+      {alert && <span className="text-orange-500">!</span>}
     </Link>
   );
 }
